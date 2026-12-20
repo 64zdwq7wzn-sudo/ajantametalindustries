@@ -140,11 +140,17 @@ function quote(){
   const opt=new Option(hp.value+' HP · Three-phase',name);
   opt.dataset.custom='true';productSelect.add(opt);
  }
- productSelect.value=name;$('#copyState').hidden=true;$('#quote').showModal()
+ productSelect.value=name;$('#copyState').hidden=true;form.elements.via.value='direct';viaMode();$('#quote').showModal()
 }
 $$('[data-quote],#productQuote').forEach(b=>b.onclick=quote);
 const form=$('#enquiry');
-form.elements.via.onchange=()=>form.querySelector('button').textContent=form.elements.via.value==='email'?'Continue to email':'Continue to WhatsApp';
+function viaMode(){
+ const v=form.elements.via.value,direct=v==='direct';
+ form.querySelector('button[type=submit]').textContent=direct?'Send enquiry':v==='email'?'Continue to email':'Continue to WhatsApp';
+ $('#contactField').hidden=!direct;form.elements.contact.required=direct;
+ $('#viaNote').textContent=direct?'Your enquiry comes straight to our inbox.':'Review the message in your app before sending.';
+}
+form.elements.via.onchange=viaMode;viaMode();
 function enquiry(){
  const {product,qty,city,sender,company,notes}=Object.fromEntries(new FormData(form));
  return ['Hello Ajanta Metal Industries,','Please quote for '+product+'.','Quantity: '+qty,'Delivery: '+city.trim(),notes.trim(),[sender.trim(),company.trim()].filter(Boolean).join(', ')].filter(Boolean).join('\n');
@@ -156,9 +162,21 @@ $('#copy').onclick=async()=>{
  try{await navigator.clipboard.writeText(enquiry());out.textContent='Enquiry copied.'}
  catch{out.textContent=enquiry();const r=document.createRange();r.selectNodeContents(out);getSelection().removeAllRanges();getSelection().addRange(r)}
 };
-form.onsubmit=e=>{
+form.onsubmit=async e=>{
  e.preventDefault();
  const {via,product}=Object.fromEntries(new FormData(form));
+ if(via==='direct'){
+  const d=Object.fromEntries(new FormData(form)),btn=form.querySelector('button[type=submit]'),out=$('#copyState');
+  if(d._honey)return;
+  btn.disabled=true;btn.textContent='Sending…';out.hidden=false;out.textContent='';
+  try{
+   const r=await fetch('https://formsubmit.co/ajax/ajantametalind@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:'Website enquiry – '+d.product,_template:'table',_captcha:'false',Product:d.product,Quantity:d.qty,'Delivery city':d.city.trim(),Name:d.sender.trim(),Company:d.company.trim(),'Phone or email':d.contact.trim(),Requirements:d.notes.trim(),_replyto:/@/.test(d.contact)?d.contact.trim():''})});
+   const res=await r.json().catch(()=>({}));
+   if(!r.ok||String(res.success)!=='true')throw new Error(res.message||'failed');
+   out.textContent='Thank you. Your enquiry has reached us and we will reply soon.';form.reset();viaMode();
+  }catch{out.textContent='Sorry, the enquiry could not be sent. Please WhatsApp +91 94262 35363 or email ajantametalind@gmail.com.'}
+  btn.disabled=false;btn.textContent='Send enquiry';return;
+ }
  const message=encodeURIComponent(enquiry());
  if(via==='email')location.href='mailto:ajantametalind@gmail.com?subject='+encodeURIComponent('Quotation request – '+product)+'&body='+message;
  else window.open('https://wa.me/'+via+'?text='+message,'_blank','noopener,noreferrer');

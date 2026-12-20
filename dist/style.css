@@ -243,3 +243,6 @@ body{background:#fff}
  .selection .options button{font-size:.79rem}
 }
 @media(max-width:355px){#variants button{font-size:.76rem;padding-inline:3px}}
+
+.people .directBtn{margin-top:18px;min-height:44px;padding:0 18px}
+#copyState:not([hidden]){display:block;font-weight:600}

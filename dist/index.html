@@ -82,7 +82,7 @@
 <div class="sectionHeading"><h2>Ask for a price or a sample</h2><button class="secondary" data-quote>Get a quote</button></div>
 <div class="people"><div><h3>Ashwin Patel</h3><a href="tel:+919426235363">+91 94262 35363</a><a class="wa" href="https://wa.me/919426235363" target="_blank" rel="noopener">WhatsApp Ashwin</a></div>
 <div><h3>Jayesh Patel</h3><a href="tel:+919825290602">+91 98252 90602</a><a class="wa" href="https://wa.me/919825290602" target="_blank" rel="noopener">WhatsApp Jayesh</a></div>
-<div><h3>Ajanta Metal Industries</h3><address>Plot No. 77, Survey No. 125/126/127 Paiki-312, SIDC Road, Umiya Chowk, Veraval (Shapar), Ta. Kotada Sangani, Dist. Rajkot 360024, Gujarat, India</address><a class="wa" href="mailto:ajantametalind@gmail.com">ajantametalind@gmail.com</a></div></div>
+<div><h3>Ajanta Metal Industries</h3><address>Plot No. 77, Survey No. 125/126/127 Paiki-312, SIDC Road, Umiya Chowk, Veraval (Shapar), Ta. Kotada Sangani, Dist. Rajkot 360024, Gujarat, India</address><a class="wa" href="mailto:ajantametalind@gmail.com">ajantametalind@gmail.com</a><button class="primary directBtn" data-quote data-direct>Send an enquiry from this page</button></div></div>
 </section>
 </main>
 <footer><div class="wrap"><img src="assets/logo.png" alt="Ajanta Metal Industries" width="110" height="35"><span>© 2026 Ajanta Metal Industries</span><a href="#home">Back to top</a></div></footer>
@@ -99,9 +99,11 @@
 <label>Product<select required name="product" id="product"></select></label>
 <div class="row"><label>Quantity<input name="qty" value="1" required type="number" min="1" max="999999"></label><label>Delivery city<input name="city" required maxlength="65" pattern=".*\S.*" autocomplete="address-level2"></label></div>
 <div class="row sender"><label>Your name<input name="sender" autocomplete="name" maxlength="80"></label><label>Company<input name="company" autocomplete="organization" maxlength="120"></label></div>
+<label id="contactField">Your phone or email<input name="contact" autocomplete="tel" maxlength="120" required placeholder="So we can reply to you"></label>
+<input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
 <label>Rating or requirements<textarea name="notes" rows="3" maxlength="500" placeholder="Motor HP, voltage, dimensions or branding"></textarea></label>
-<label>Send via<select name="via"><option value="919426235363">WhatsApp · Ashwin Patel</option><option value="919825290602">WhatsApp · Jayesh Patel</option><option value="email">Email · Ajanta Metal Industries</option></select></label>
-<div class="send"><button type="submit" class="primary">Continue to WhatsApp</button><button id="copy" type="button" class="secondary">Copy enquiry</button></div><small id="copyState" role="status" hidden></small>
-<small>Review the message in your app before sending.</small>
+<label>Send via<select name="via"><option value="direct" selected>Send directly to Ajanta (no app needed)</option><option value="919426235363">WhatsApp · Ashwin Patel</option><option value="919825290602">WhatsApp · Jayesh Patel</option><option value="email">Email · Ajanta Metal Industries</option></select></label>
+<div class="send"><button type="submit" class="primary">Send enquiry</button><button id="copy" type="button" class="secondary">Copy enquiry</button></div><small id="copyState" role="status" hidden></small>
+<small id="viaNote">Your enquiry comes straight to our inbox.</small>
 </form></dialog>
 </body></html>
