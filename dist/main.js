@@ -171,10 +171,9 @@ form.onsubmit=async e=>{
   btn.disabled=true;btn.textContent='Sending…';out.hidden=false;out.textContent='';
   try{
    const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),20000);
-   const r=await fetch('https://formsubmit.co/ajax/ajantametalind@gmail.com',{signal:ctl.signal,method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:'Website enquiry – '+d.product,_template:'table',_captcha:'false',Product:d.product,Quantity:d.qty,'Delivery city':d.city.trim(),Name:d.sender.trim(),Company:d.company.trim(),'Phone or email':d.contact.trim(),Requirements:d.notes.trim(),_replyto:/@/.test(d.contact)?d.contact.trim():''})});
+   const r=await fetch('https://api.web3forms.com/submit',{signal:ctl.signal,method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:'9fa0f9df-f374-48d7-882b-7f4cb17a9433',subject:'Website enquiry – '+d.product,from_name:'Ajanta website',Product:d.product,Quantity:d.qty,'Delivery city':d.city.trim(),Name:d.sender.trim(),Company:d.company.trim(),'Phone or email':d.contact.trim(),Requirements:d.notes.trim(),replyto:/@/.test(d.contact)?d.contact.trim():undefined})});
    clearTimeout(t);const res=await r.json().catch(()=>({}));
-   if(/activat/i.test(res.message||'')){out.textContent='Enquiry form is being set up. Please WhatsApp +91 94262 35363 or email ajantametalind@gmail.com for now.';btn.disabled=false;btn.textContent='Send enquiry';return}
-   if(!r.ok||String(res.success)!=='true')throw new Error(res.message||'failed');
+   if(!r.ok||res.success!==true)throw new Error(res.message||'failed');
    out.textContent='Thank you. Your enquiry has reached us and we will reply soon.';form.reset();viaMode();
   }catch{out.textContent='Sorry, the enquiry could not be sent. Please WhatsApp +91 94262 35363 or email ajantametalind@gmail.com.'}
   btn.disabled=false;btn.textContent='Send enquiry';return;
