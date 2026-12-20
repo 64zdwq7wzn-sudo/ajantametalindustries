@@ -167,7 +167,6 @@ form.onsubmit=async e=>{
  const {via,product}=Object.fromEntries(new FormData(form));
  if(via==='direct'){
   const d=Object.fromEntries(new FormData(form)),btn=form.querySelector('button[type=submit]'),out=$('#copyState');
-  if(d._honey)return;
   btn.disabled=true;btn.textContent='Sending…';out.hidden=false;out.textContent='';
   try{
    const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),20000);
