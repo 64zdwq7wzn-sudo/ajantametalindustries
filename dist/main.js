@@ -175,7 +175,8 @@ form.onsubmit=async e=>{
    if(!r.ok||res.success!==true)throw new Error(res.message||'failed');
    out.textContent='Thank you. Your enquiry has reached us and we will reply soon.';form.reset();viaMode();
   }catch{out.textContent='Sorry, the enquiry could not be sent. Please WhatsApp +91 94262 35363 or email ajantametalind@gmail.com.'}
-  btn.disabled=false;btn.textContent='Send enquiry';return;
+  out.scrollIntoView({block:'nearest',behavior:'smooth'});
+  btn.disabled=false;btn.textContent=/Thank/.test(out.textContent)?'Enquiry sent ✓':'Send enquiry';setTimeout(()=>{btn.textContent='Send enquiry'},6000);return;
  }
  const message=encodeURIComponent(enquiry());
  if(via==='email')location.href='mailto:ajantametalind@gmail.com?subject='+encodeURIComponent('Quotation request – '+product)+'&body='+message;
