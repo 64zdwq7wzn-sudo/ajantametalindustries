@@ -74,7 +74,9 @@
  repeating-linear-gradient(90deg,#ffffff70 0 1px,transparent 1px 40px) left top/100% 9px no-repeat,
  repeating-linear-gradient(90deg,#ffffff35 0 1px,transparent 1px 8px) left top/100% 4px no-repeat}
 [data-theme=dark] .blueprint svg{stroke:#e6e9ea8c}
-[data-theme=dark] .blueprint .frame{stroke:#e6e9ea59}
+[data-theme=dark] .sheet{border-color:#e6e9ea47}
+[data-theme=dark] .zones{color:#e6e9ea80;background:repeating-linear-gradient(90deg,transparent 0 calc(12.5% - 1px),#e6e9ea40 calc(12.5% - 1px) 12.5%) top/100% 9px no-repeat}
+[data-theme=dark] .zl{color:#e6e9ea80}
 [data-theme=dark] .blueprint .dash{stroke:#e6e9ea59}
 [data-theme=dark] .blueprint .ext,[data-theme=dark] .blueprint .dimline{stroke:#e6e9ea59}
 [data-theme=dark] .blueprint .ah{fill:#e6e9ea8c}
