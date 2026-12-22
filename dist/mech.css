@@ -132,6 +132,7 @@ footer{background:var(--steel2);border-top:0;position:relative;overflow:hidden}
 footer:before{content:"";position:absolute;inset:0 0 auto;height:10px;border-top:1px solid #16191b55;background:
  repeating-linear-gradient(90deg,#16191b8c 0 1px,transparent 1px 40px) left top/100% 9px no-repeat,
  repeating-linear-gradient(90deg,#16191b4d 0 1px,transparent 1px 8px) left top/100% 4px no-repeat}
+.sheet{position:relative;max-width:1120px;margin:0 auto;padding-top:14px;overflow:hidden}
 .blueprint{line-height:0}
 .blueprint svg{display:block;width:100%;height:auto;fill:none;stroke:#16191b99;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
 .blueprint .frame{stroke:#16191b73;stroke-width:1.2}
@@ -140,11 +141,11 @@ footer:before{content:"";position:absolute;inset:0 0 auto;height:10px;border-top
 .blueprint .ext,.blueprint .dimline{stroke:#16191b66;stroke-width:1}
 .blueprint .lead{stroke-width:1}
 .blueprint .ah{fill:#16191b99;stroke:none}
-.blueprint text{fill:#16191bb3;stroke:none;font:700 13px DM,Arial,sans-serif;letter-spacing:.08em}
-.blueprint .sm{font-size:11px;font-weight:400;fill:#16191b99}
-.blueprint .k{font-size:14px;fill:#16191b}
-.blueprint .zn{font-size:11px;font-weight:400;fill:#16191b80}
-.foot{position:absolute;z-index:1;left:3.2%;right:3.2%;bottom:3.6%;height:12.3%;display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:.9rem}
+.blueprint text{fill:#16191bb3;stroke:none;font:700 15px DM,Arial,sans-serif;letter-spacing:.08em}
+.blueprint .sm{font-size:13px;font-weight:400;fill:#16191b99}
+.blueprint .k{font-size:16px;fill:#16191b}
+.blueprint .zn{font-size:12.5px;font-weight:400;fill:#16191b80}
+.foot{position:absolute;z-index:1;left:3.4%;right:3.4%;bottom:0;height:14%;display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:.9rem}
 .foot img{width:110px;height:auto}
 .foot a{padding:10px 0}.foot a:hover{color:var(--red)}
 html.smooth header{position:fixed;left:0;right:0;top:0}
@@ -160,7 +161,7 @@ html.smooth #smooth-content{padding-top:var(--nav)}
  .factory:after{width:45%}
  .people>div{padding:20px}
  .mini{width:128px}
- .blueprint svg{width:240%;margin-left:-140%}
+ .sheet{max-width:none}.blueprint svg{width:240%;margin-left:-140%}
  .foot{left:16px;right:16px;font-size:.72rem;gap:10px}.foot img{width:74px}.foot span{order:0;width:auto}
 }
 @media(prefers-reduced-motion:reduce){

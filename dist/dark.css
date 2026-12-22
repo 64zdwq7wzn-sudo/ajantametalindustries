@@ -1,0 +1,94 @@
+/* Dark theme: the same machined-steel sheet, at night.
+   Graphite surfaces, light ink, the brand red kept as the accent.
+   Product photos keep a lit, light display so they read true. */
+[data-theme=dark]{color-scheme:dark;--ink:#16191b;--grey:#a3abb0;--line:#2b3135;--paper:#1b2023;--steel:#121517;--steel2:#101315;--plate:#191d20;--grid:#ffffff0a;--gridMajor:#ffffff14;color:#e6e9ea}
+[data-theme=dark] body{background:linear-gradient(#ffffff08 1px,transparent 1px) -1px -1px/24px 24px,linear-gradient(90deg,#ffffff08 1px,transparent 1px) -1px -1px/24px 24px,#121517;color:#e6e9ea}
+
+/* Header */
+[data-theme=dark] header{background:#15191b;border-color:#262c30}
+[data-theme=dark] nav{background:#15191b}
+[data-theme=dark] .themeToggle{color:#e6e9ea}
+[data-theme=dark] .themeToggle:hover{background:#ffffff14}
+[data-theme=dark] .themeToggle .sun{color:#ffb547}
+
+/* Hero */
+[data-theme=dark] .hero{background:
+ radial-gradient(ellipse 42% 58% at 72% 55%,#2a3135 0%,#1d2225 34%,#1d222500 70%),
+ repeating-linear-gradient(112deg,#ffffff05 0 1px,transparent 1px 3px),
+ linear-gradient(var(--gridMajor) 1px,transparent 1px) -1px -1px/120px 120px,
+ linear-gradient(90deg,var(--gridMajor) 1px,transparent 1px) -1px -1px/120px 120px,
+ linear-gradient(var(--grid) 1px,transparent 1px) -1px -1px/24px 24px,
+ linear-gradient(90deg,var(--grid) 1px,transparent 1px) -1px -1px/24px 24px,
+ linear-gradient(165deg,#191d20 0%,#0f1214 100%)}
+[data-theme=dark] .hero:before{background:radial-gradient(circle,#ffffff26 1.4px,transparent 1.7px) 0 0/11px 11px}
+[data-theme=dark] .hero:after{border-color:#ffffff40;background:
+ repeating-linear-gradient(90deg,#ffffff80 0 1px,transparent 1px 40px) left bottom/100% 13px no-repeat,
+ repeating-linear-gradient(90deg,#ffffff40 0 1px,transparent 1px 8px) left bottom/100% 6px no-repeat}
+[data-theme=dark] .gear,[data-theme=dark] .pair svg{stroke:#e6e9ea}
+[data-theme=dark] .pair{opacity:.13}[data-theme=dark] .g3{opacity:.09}
+[data-theme=dark] .board .face{box-shadow:inset 0 1px 0 #ffffff24,inset 0 -2px 0 #00000066,0 0 0 1px #2f363a,0 24px 40px -18px #000}
+[data-theme=dark] .pips i{background:#ffffff33}[data-theme=dark] .pips button:hover i{background:#ffffff80}
+[data-theme=dark] #flapToggle{color:#a3abb0}[data-theme=dark] #flapToggle:hover{color:#fff}
+[data-theme=dark] .actions .primary{background:#e6e9ea;color:#16191b}
+[data-theme=dark] .secondary{color:#e6e9ea;border-color:#3a4247}
+[data-theme=dark] .secondary:hover{background:#e6e9ea;color:#16191b;border-color:#e6e9ea}
+[data-theme=dark] .controls button:hover,[data-theme=dark] .controls .active{color:#fff}
+[data-theme=dark] #animate{background:#1b2023;color:#e6e9ea;border-color:#3a4247}
+[data-theme=dark] #animate:hover{background:#e6e9ea;color:#16191b}
+[data-theme=dark] #range::-webkit-slider-runnable-track{background:linear-gradient(to right,var(--red) var(--at),#3a4247 var(--at))}
+[data-theme=dark] #range::-webkit-slider-thumb{box-shadow:0 0 0 3px #15191b}
+[data-theme=dark] #range::-moz-range-track{background:#3a4247}
+[data-theme=dark] #tip{background:#1b2023;color:#e6e9ea;border-color:#2f363a}
+
+/* Ticker */
+[data-theme=dark] .specstrip{background:#0a0c0d;border-color:#000}
+
+/* Products */
+[data-theme=dark] .familywrap{background:#171b1d;border-color:#262c30;box-shadow:none}
+[data-theme=dark] #families button[aria-pressed=true]{background:#0b0d0e}
+[data-theme=dark] .families button:not([aria-pressed=true]){background-image:radial-gradient(240px circle at var(--sx,-400px) var(--sy,-400px),#ffffff12,#ffffff00 70%)}
+[data-theme=dark] .rangeBody .sectionHeading:after,[data-theme=dark] #contact .sectionHeading:after{border-color:#ffffff40;background:
+ repeating-linear-gradient(90deg,#ffffff70 0 1px,transparent 1px 40px) left bottom/100% 9px no-repeat,
+ repeating-linear-gradient(90deg,#ffffff35 0 1px,transparent 1px 8px) left bottom/100% 4px no-repeat}
+[data-theme=dark] .tabs button,[data-theme=dark] .options button{background:#191d20;border-color:#343b40;color:#e6e9ea}
+[data-theme=dark] .tabs button:is(:hover,[aria-pressed=true]),[data-theme=dark] .options button[aria-pressed=true]{background:#e6e9ea;color:#16191b;border-color:#e6e9ea}
+[data-theme=dark] .options button:hover{border-color:#e6e9ea}
+[data-theme=dark] figure#photo{border-color:#2b3135}
+[data-theme=dark] figure#photo figcaption{color:#50575b}
+[data-theme=dark] .textLink,[data-theme=dark] .wa{color:#ff6a55}
+[data-theme=dark] dd{color:#e6e9ea}
+
+/* Factory */
+[data-theme=dark] .factory{background:
+ linear-gradient(#ffffff0a 1px,transparent 1px) -1px -1px/24px 24px,
+ linear-gradient(90deg,#ffffff0a 1px,transparent 1px) -1px -1px/24px 24px,
+ linear-gradient(160deg,#16191b,#0b0d0e)}
+
+/* Contact */
+[data-theme=dark] .people>div{background-color:#191d20;border-color:#2b3135;background-image:radial-gradient(240px circle at var(--sx,-400px) var(--sy,-400px),#ffffff10,#ffffff00 70%)}
+[data-theme=dark] .people>div:hover{box-shadow:0 18px 30px -18px #000}
+
+/* Footer drawing sheet */
+[data-theme=dark] footer{background:#101315}
+[data-theme=dark] footer:before{border-color:#ffffff40;background:
+ repeating-linear-gradient(90deg,#ffffff70 0 1px,transparent 1px 40px) left top/100% 9px no-repeat,
+ repeating-linear-gradient(90deg,#ffffff35 0 1px,transparent 1px 8px) left top/100% 4px no-repeat}
+[data-theme=dark] .blueprint svg{stroke:#e6e9ea8c}
+[data-theme=dark] .blueprint .frame{stroke:#e6e9ea59}
+[data-theme=dark] .blueprint .dash{stroke:#e6e9ea59}
+[data-theme=dark] .blueprint .ext,[data-theme=dark] .blueprint .dimline{stroke:#e6e9ea59}
+[data-theme=dark] .blueprint .ah{fill:#e6e9ea8c}
+[data-theme=dark] .blueprint text{fill:#e6e9eab3}
+[data-theme=dark] .blueprint .sm{fill:#e6e9ea8c}
+[data-theme=dark] .blueprint .k,[data-theme=dark] .blueprint .zn{fill:#e6e9ea}
+[data-theme=dark] .blueprint .zn{fill:#e6e9ea80}
+[data-theme=dark] .foot a:hover{color:#ff6a55}
+
+/* Dialogs and form fields */
+[data-theme=dark] dialog{background:#1b2023;color:#e6e9ea}
+[data-theme=dark] dialog::backdrop{background:#000000b3}
+[data-theme=dark] input:not([type=range]),[data-theme=dark] textarea,[data-theme=dark] select{background-color:#111416;border-color:#3a4247;color:#e6e9ea}
+[data-theme=dark] select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='10'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23e6e9ea' stroke-width='2'/%3E%3C/svg%3E")}
+[data-theme=dark] #look .close{background:#1b2023}
+[data-theme=dark] #choices button:is([aria-pressed=true],:hover){color:#fff}
+[data-theme=dark] .skip{background:#1b2023;color:#fff}

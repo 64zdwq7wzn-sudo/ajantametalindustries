@@ -1,39 +1,10 @@
-// Small interaction details: sliding selection indicators, slide direction,
+// Small interaction details: slide direction, magnetic buttons, cursor light, icon morphs, theme switch.
 // magnetic buttons, cursor spotlight on cards, and icon morphs.
 {
   const $ = s => document.querySelector(s);
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const mouse = matchMedia('(pointer: fine)');
 
-  // One indicator slides between the selected buttons of a group.
-  function indicator(box) {
-    if (!box) return;
-    const ind = document.createElement('span');
-    ind.className = 'ind';
-    ind.setAttribute('aria-hidden', 'true');
-    box.classList.add('hasInd');
-    let first = true;
-    const host = box.parentElement;
-    host.classList.add('indHost');
-    host.append(ind);
-    const place = () => {
-      const on = box.querySelector('[aria-pressed="true"]');
-      if (!on || box.hidden) { ind.style.opacity = 0; first = true; return; }
-      if (first) ind.style.transition = 'none';
-      const h = host.getBoundingClientRect(), r = on.getBoundingClientRect();
-      ind.style.opacity = 1;
-      ind.style.width = r.width + 'px';
-      ind.style.height = r.height + 'px';
-      ind.style.transform = `translate(${(r.left - h.left).toFixed(1)}px, ${(r.top - h.top).toFixed(1)}px)`;
-      if (first) { void ind.offsetWidth; ind.style.transition = ''; first = false; }
-    };
-    const watch = new MutationObserver(() => requestAnimationFrame(place));
-    watch.observe(box, { subtree: true, childList: true, attributes: true, attributeFilter: ['aria-pressed', 'hidden'] });
-    const sized = new ResizeObserver(place);
-    sized.observe(box);
-    place();
-  }
-  indicator($('#families'));
 
   // New product slides in from the side you moved towards.
   const order = el => [...el.parentElement.children].filter(c => c.matches('button')).indexOf(el);
@@ -86,6 +57,24 @@
   const menu = $('#menu');
   if (menu) new MutationObserver(() => morph(menu.querySelector('svg')))
     .observe(menu, { attributes: true, attributeFilter: ['aria-expanded'] });
+  // Light and dark themes: one icon shows, the other is hidden.
+  const theme = $('#themeToggle');
+  if (theme) {
+    const root = document.documentElement;
+    const label = () => theme.setAttribute('aria-label', root.dataset.theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+    label();
+    theme.addEventListener('click', () => {
+      const dark = root.dataset.theme !== 'dark';
+      root.classList.add('themeShift');
+      if (dark) root.dataset.theme = 'dark'; else delete root.dataset.theme;
+      try { localStorage.setItem('ajTheme', dark ? 'dark' : 'light'); } catch (e) {}
+      label();
+      morph(theme.querySelector(dark ? '.sun' : '.moon'));
+      clearTimeout(theme.t);
+      theme.t = setTimeout(() => root.classList.remove('themeShift'), 450);
+    });
+  }
+
   const toggle = $('#flapToggle');
   if (toggle) new MutationObserver(() => morph(toggle.querySelector('svg')))
     .observe(toggle, { attributes: true, attributeFilter: ['aria-label'] });
