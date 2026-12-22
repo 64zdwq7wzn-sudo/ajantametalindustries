@@ -123,6 +123,21 @@
       '1993'.split('').forEach((d, i) => spin(tiles[i], d, 150 + i * 160, '0123456789'));
     }, { threshold: .6 });
     estWatch.observe(est);
+    // Hover (or tap): the four tiles swing on their hooks like hanging plates, one after another.
+    // The year never changes.
+    const holder = est.closest('.est');
+    const swing = () => {
+      if (window.AjantaFlap.still.matches) return;
+      tiles.forEach((t, i) => {
+        t.el.getAnimations().forEach(a => a.cancel());
+        t.el.animate([
+          { transform: 'rotate(0deg)' }, { transform: 'rotate(9deg)' }, { transform: 'rotate(-7deg)' },
+          { transform: 'rotate(4.5deg)' }, { transform: 'rotate(-2.5deg)' }, { transform: 'rotate(1deg)' }, { transform: 'rotate(0deg)' }
+        ], { duration: 1300, delay: i * 90, easing: 'cubic-bezier(.3,.1,.3,1)' });
+      });
+    };
+    holder.addEventListener('pointerenter', swing);
+    holder.addEventListener('click', swing);
   }
 
   // A scan sweeps the product photo each time a new product is chosen.

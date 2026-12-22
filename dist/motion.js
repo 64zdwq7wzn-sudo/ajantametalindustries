@@ -14,9 +14,20 @@
 
       // Hero drifts apart as you scroll away from it.
       gsap.to('.intro', { yPercent: -14, opacity: .35, ease: 'none',
-        scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+        scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: .6 } });
       gsap.to('.viewer', { y: 70, ease: 'none',
-        scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+        scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: .6 } });
+
+      // Drift: blocks move at slightly different speeds from the page and settle a moment
+      // after the scroll, which gives the floating feel. Transforms only, eased by scrub.
+      const drift = (el, from, to, lag = .7) => el && gsap.fromTo(el, { y: from }, { y: to, ease: 'none',
+        scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: lag } });
+      document.querySelectorAll('main .sectionHeading').forEach(h => drift(h, 46, -46));
+      drift(document.querySelector('#photo'), 34, -34);
+      drift(document.querySelector('.description'), 64, -64, .9);
+      drift(document.querySelector('.factory .story'), 70, -70);
+      drift(document.querySelector('.process'), 30, -30, .9);
+      drift(document.querySelector('.people'), 56, -56, .9);
 
       // Ticker runs on GSAP so scrolling speeds it up, then it settles back.
       const ticker = document.querySelector('.ticker');
