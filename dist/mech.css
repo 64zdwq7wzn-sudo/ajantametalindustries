@@ -35,10 +35,6 @@ header:after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:10
 .spinA{animation:turn 48s linear infinite}.spinB{animation:turn 24s linear infinite reverse}
 .g3{width:330px;right:-120px;top:-130px;animation:turn 36s linear infinite reverse;opacity:.1}
 @keyframes turn{to{transform:rotate(360deg)}}
-.stage:before,.stage:after{content:"";position:absolute;width:24px;height:24px;pointer-events:none;animation:blink 4s ease-in-out infinite;background:
- linear-gradient(#16191b80,#16191b80) center/1px 100% no-repeat,linear-gradient(#16191b80,#16191b80) center/100% 1px no-repeat}
-.stage:before{top:18px;right:-1%}.stage:after{bottom:26px;left:-1.2%;animation-delay:2s}
-@keyframes blink{50%{opacity:.25}}
 
 /* Split-flap board */
 .flapHead{font-size:clamp(3.2rem,5.4vw,6rem);line-height:1;margin-top:-4px}
@@ -64,7 +60,7 @@ header:after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:10
 .t:after{content:"";position:absolute;left:0;right:0;top:calc(50% - .5px);height:1px;background:#08090a;box-shadow:0 1px 0 #ffffff12;z-index:3}
 .t:before{content:"";position:absolute;inset:calc(50% - .45cqi) -.38cqi auto;height:.9cqi;background:linear-gradient(90deg,#0c0e0f .38cqi,transparent .38cqi calc(100% - .38cqi),#0c0e0f 0);z-index:3}
 .boardbar{display:flex;align-items:center;justify-content:space-between;width:min(100%,640px);margin-top:10px}
-.pips{display:flex;gap:6px}.pips i{width:22px;height:3px;background:#16191b38;transition:background .3s,width .3s}.pips i.on{background:var(--red);width:34px}
+.pips{display:flex;gap:2px;margin-left:-4px}.pips button{display:flex;align-items:center;min-height:44px;padding:0 4px;cursor:pointer}.pips i{display:block;width:22px;height:3px;background:#16191b38;transition:background .3s,width .3s}.pips button:hover i{background:#16191b80}.pips button.on i{background:var(--red);width:34px}.pips button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 #flapToggle{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 4px;font-size:.86rem;color:#41494e}
 #flapToggle svg{width:15px;height:15px;stroke-width:2}#flapToggle:hover{color:var(--ink)}
 .flapHead:not(.ready)+.boardbar{display:none}
@@ -159,7 +155,6 @@ html.smooth #smooth-content{padding-top:var(--nav)}
 
 @media(max-width:740px){
  .hero:before{width:70%;height:30%}
- .stage:before,.stage:after{display:none}
  .pair{width:440px;left:-112px;bottom:-124px}.g3{width:220px;right:-110px;top:-90px}
  .flapHead{font-size:clamp(2.4rem,10.4vw,4.2rem)}
  .flapHead.ready .board,.boardbar{width:100%}

@@ -57,7 +57,7 @@
   const head = document.getElementById('flapHead');
   const face = document.getElementById('board');
   const toggle = document.getElementById('flapToggle');
-  const pips = [...document.querySelectorAll('#pips i')];
+  const pips = [...document.querySelectorAll('#pips button')];
   if (head && face && toggle) {
     const WORDS = [['PUMP', 'CONTROLLERS'], ['PANEL', 'BOXES'], ['AIR BREAK', 'CONTACTORS']];
     const COLS = 11, HOLD = 2300;
@@ -65,14 +65,16 @@
     const tiles = makeBoard(face, 2, COLS);
     head.classList.add('ready');
 
-    let index = 0, paused = false, onScreen = true, busy = false, timer = 0, due = false;
+    let index = 0, paused = false, onScreen = true, busy = false, timer = 0, due = false, wanted = null;
 
     async function showWord(i) {
       busy = true;
       const text = WORDS[i].map(w => w.padEnd(COLS, ' ')).join('');
-      pips.forEach((p, n) => p.classList.toggle('on', n === i));
+      pips.forEach((p, n) => { p.classList.toggle('on', n === i); p.setAttribute('aria-pressed', n === i); });
       await Promise.all(tiles.map((t, n) => spin(t, text[n], (n % COLS) * 22 + Math.floor(n / COLS) * 50, LETTERS)));
       busy = false;
+      if (wanted !== null && wanted !== index) { index = wanted; wanted = null; return showWord(index); }
+      wanted = null;
       clearTimeout(timer);
       due = false;
       timer = setTimeout(() => { due = true; advance(); }, still.matches ? HOLD + 1200 : HOLD);
@@ -92,6 +94,13 @@
       toggle.querySelector('path').setAttribute('d', paused ? 'M8 5l11 7-11 7Z' : 'M8 5v14M16 5v14');
       if (!paused) advance();
     });
+    pips.forEach((p, n) => p.addEventListener('click', () => {
+      clearTimeout(timer); due = false;
+      if (busy) { wanted = n; return; }
+      if (n === index) return showWord(n);
+      index = n;
+      showWord(n);
+    }));
     document.addEventListener('visibilitychange', advance);
     const headWatch = new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; advance(); });
     headWatch.observe(face);
