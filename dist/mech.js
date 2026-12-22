@@ -1,0 +1,112 @@
+// Machined-steel effects: gears, cursor grid light, ticker, scroll gauge, counters.
+{
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const NS = 'http://www.w3.org/2000/svg';
+
+  // Gear outline path: teeth around a rim, with a hub and spokes.
+  function gearPath(r, teeth, depth) {
+    const pts = [];
+    for (let i = 0; i < teeth; i++) {
+      const a = (i / teeth) * Math.PI * 2, s = (Math.PI * 2) / teeth;
+      [[a, r - depth], [a + s * .18, r], [a + s * .5, r], [a + s * .68, r - depth]]
+        .forEach(([ang, rad]) => pts.push(`${(Math.cos(ang) * rad).toFixed(1)} ${(Math.sin(ang) * rad).toFixed(1)}`));
+    }
+    const ring = (rad) => `M${rad} 0A${rad} ${rad} 0 1 0 ${-rad} 0A${rad} ${rad} 0 1 0 ${rad} 0`;
+    let spokes = '';
+    for (let i = 0; i < 6; i++) {
+      const a = i * Math.PI / 3, c = Math.cos(a), s = Math.sin(a);
+      spokes += `M${(c * r * .2).toFixed(1)} ${(s * r * .2).toFixed(1)}L${(c * (r - depth) * .78).toFixed(1)} ${(s * (r - depth) * .78).toFixed(1)}`;
+    }
+    return `M${pts.join('L')}Z${ring((r - depth) * .8)}${ring(r * .2)}${ring(r * .08)}${spokes}`;
+  }
+
+  function gear(cls, r, teeth, depth) {
+    const svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('viewBox', `${-r - 2} ${-r - 2} ${2 * r + 4} ${2 * r + 4}`);
+    svg.setAttribute('class', 'gear ' + cls);
+    svg.setAttribute('aria-hidden', 'true');
+    const p = document.createElementNS(NS, 'path');
+    p.setAttribute('d', gearPath(r, teeth, depth));
+    svg.append(p);
+    return svg;
+  }
+
+  const hero = document.querySelector('.hero');
+  if (hero) {
+    const fx = document.createElement('div');
+    fx.className = 'heroFx';
+    fx.setAttribute('aria-hidden', 'true');
+    fx.innerHTML = '<div class="lit"></div><div class="scanline"></div>';
+    fx.append(gear('g1', 200, 24, 18), gear('g2', 100, 12, 18), gear('g3', 150, 18, 18));
+    hero.prepend(fx);
+
+    // Grid lights up red around the pointer, on devices with a mouse.
+    if (matchMedia('(pointer: fine)').matches) {
+      let raf = 0, x = 0, y = 0;
+      hero.addEventListener('pointermove', e => {
+        const b = hero.getBoundingClientRect();
+        x = e.clientX - b.left; y = e.clientY - b.top;
+        if (!raf) raf = requestAnimationFrame(() => {
+          raf = 0;
+          hero.style.setProperty('--mx', x + 'px');
+          hero.style.setProperty('--my', y + 'px');
+        });
+      });
+      hero.addEventListener('pointerleave', () => hero.style.setProperty('--mx', '-999px'));
+    }
+  }
+
+  // Ticker: a second copy of the facts makes the loop seamless.
+  const track = document.querySelector('.specstrip .track');
+  if (track) {
+    const copy = track.cloneNode(true);
+    copy.setAttribute('aria-hidden', 'true');
+    track.parentElement.append(copy);
+    track.parentElement.classList.add('rolling');
+  }
+
+  // Scroll gauge under the header.
+  const header = document.querySelector('header');
+  if (header) {
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const max = document.documentElement.scrollHeight - innerHeight;
+      header.style.setProperty('--p', max > 0 ? (scrollY / max).toFixed(4) : 0);
+    };
+    addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
+    update();
+  }
+
+  // "Established 1993" counter flips up when the factory section comes into view.
+  const est = document.getElementById('estBoard');
+  if (est && window.AjantaFlap) {
+    const { makeBoard, spin } = window.AjantaFlap;
+    const tiles = makeBoard(est, 1, 4);
+    '0000'.split('').forEach((d, i) => window.AjantaFlap.set(tiles[i], d));
+    const estWatch = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      estWatch.disconnect();
+      '1993'.split('').forEach((d, i) => spin(tiles[i], d, 150 + i * 160, '0123456789'));
+    }, { threshold: .6 });
+    estWatch.observe(est);
+  }
+
+  // A scan sweeps the product photo each time a new product is chosen.
+  const photo = document.getElementById('photo');
+  if (photo && !still.matches) {
+    const photoWatch = new MutationObserver(() => {
+      photo.classList.remove('scan');
+      void photo.offsetWidth;
+      photo.classList.add('scan');
+    });
+    photoWatch.observe(photo, { childList: true });
+  }
+
+  // Product family icons and contact cards rise in one after another.
+  const groups = document.querySelectorAll('#families, .people');
+  const groupWatch = new IntersectionObserver(entries => entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('stagger'); groupWatch.unobserve(e.target); }
+  }), { threshold: .25 });
+  groups.forEach(g => { g.classList.add('pre'); groupWatch.observe(g); });
+}
