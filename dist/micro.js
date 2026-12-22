@@ -63,15 +63,24 @@
     const root = document.documentElement;
     const label = () => theme.setAttribute('aria-label', root.dataset.theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
     label();
-    theme.addEventListener('click', () => {
-      const dark = root.dataset.theme !== 'dark';
-      root.classList.add('themeShift');
+    const apply = dark => {
       if (dark) root.dataset.theme = 'dark'; else delete root.dataset.theme;
       try { localStorage.setItem('ajTheme', dark ? 'dark' : 'light'); } catch (e) {}
       label();
-      morph(theme.querySelector(dark ? '.sun' : '.moon'));
-      clearTimeout(theme.t);
-      theme.t = setTimeout(() => root.classList.remove('themeShift'), 450);
+    };
+    theme.addEventListener('click', () => {
+      const dark = root.dataset.theme !== 'dark';
+      // Swap the whole page at once, revealed as a circle growing from the switch.
+      if (!document.startViewTransition || still.matches) { apply(dark); return; }
+      const r = theme.getBoundingClientRect();
+      const x = r.left + r.width / 2, y = r.top + r.height / 2;
+      const end = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+      const swap = document.startViewTransition(() => apply(dark));
+      swap.ready.then(() => {
+        root.animate({ clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${end}px at ${x}px ${y}px)`] },
+          { duration: 600, easing: 'cubic-bezier(.4,0,.2,1)', pseudoElement: '::view-transition-new(root)' });
+      });
+      swap.finished.then(() => morph(theme.querySelector(dark ? '.sun' : '.moon')));
     });
   }
 
