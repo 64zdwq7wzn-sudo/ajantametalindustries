@@ -94,17 +94,21 @@
     track.parentElement.classList.add('rolling');
   }
 
-  // Scroll gauge under the header.
+  // Scroll gauge under the header: one bar, moved with a transform only.
   const header = document.querySelector('header');
   if (header) {
-    let raf = 0;
-    const update = () => {
-      raf = 0;
-      const max = document.documentElement.scrollHeight - innerHeight;
-      header.style.setProperty('--p', max > 0 ? (scrollY / max).toFixed(4) : 0);
-    };
-    addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
-    update();
+    const bar = document.createElement('span');
+    bar.className = 'gauge';
+    bar.setAttribute('aria-hidden', 'true');
+    header.append(bar);
+    let raf = 0, max = 1, y = scrollY;
+    const measure = () => { max = Math.max(1, document.documentElement.scrollHeight - innerHeight); };
+    const update = () => { raf = 0; bar.style.transform = `scaleX(${Math.min(1, y / max).toFixed(4)})`; };
+    addEventListener('scroll', () => { y = scrollY; if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
+    addEventListener('resize', () => { measure(); y = scrollY; update(); });
+    addEventListener('load', () => { measure(); update(); });
+    new ResizeObserver(measure).observe(document.body);
+    measure(); update();
   }
 
   // "Established 1993" counter flips up when the factory section comes into view.

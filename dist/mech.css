@@ -4,7 +4,8 @@ body{background:
  linear-gradient(#16191b0d 1px,transparent 1px) -1px -1px/24px 24px,
  linear-gradient(90deg,#16191b0d 1px,transparent 1px) -1px -1px/24px 24px,var(--steel)}
 header{background:#f4f5f5;border-bottom:1px solid #c5cbce}
-header:after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--hot);transform:scaleX(var(--p,0));transform-origin:left}
+header .gauge{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--hot);transform:scaleX(0);transform-origin:left;will-change:transform;pointer-events:none}
+.intro{will-change:transform,opacity}.viewer,.heroFx{will-change:transform}
 
 /* Hero: drawing sheet on brushed steel with a lit work area */
 .hero{position:relative;isolation:isolate;--mx:-999px;--my:-999px;background:
@@ -170,3 +171,10 @@ html.smooth #smooth-content{padding-top:var(--nav)}
 @media(prefers-reduced-motion:reduce){
  .ticker.rolling{animation:none}.ticker>.track+.track{display:none}.track{flex-wrap:wrap;width:100vw;padding-inline:5%;row-gap:10px}
 }
+
+/* Footer drawing draws itself with CSS: each line's dash slides into place */
+.blueprint.pending :is(.ln,.lead,.dimline,.ext){stroke-dasharray:1 1.02;stroke-dashoffset:1.01;stroke-linecap:butt}
+.blueprint.pending :is(.dash,text,.ah){opacity:0}
+.blueprint.pending .dash{stroke-dasharray:7 5}
+.blueprint.drawn :is(.ln,.lead,.dimline,.ext){stroke-dashoffset:0;transition:stroke-dashoffset .9s cubic-bezier(.4,0,.2,1) calc(var(--i) * 18ms)}
+.blueprint.drawn :is(.dash,text,.ah){opacity:1;transition:opacity .6s ease .9s}

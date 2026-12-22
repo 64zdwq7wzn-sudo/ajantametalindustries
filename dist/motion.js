@@ -1,39 +1,16 @@
-// Smooth scrolling and scroll-driven motion (GSAP ScrollTrigger, ScrollSmoother, SplitText, DrawSVG).
+// Scroll-driven motion (GSAP ScrollTrigger and SplitText). Scrolling itself stays native.
 {
   const ok = window.gsap && window.ScrollTrigger;
   if (ok) {
-    gsap.registerPlugin(ScrollTrigger, ScrollSmoother, SplitText, DrawSVGPlugin);
+    gsap.registerPlugin(ScrollTrigger, SplitText);
     const mm = gsap.matchMedia();
     const navH = () => document.querySelector('header')?.offsetHeight || 84;
 
     mm.add('(prefers-reduced-motion: no-preference)', () => {
-      // Smooth scrolling for mouse and trackpad; touch keeps native scrolling.
-      document.documentElement.classList.add('smooth');
-      document.querySelector('.heroFx')?.setAttribute('data-speed', '0.82');
-      document.querySelector('.factory .story')?.setAttribute('data-speed', '1.06');
-      const smoother = ScrollSmoother.create({
-        wrapper: '#smooth-wrapper', content: '#smooth-content',
-        smooth: .8, effects: true, smoothTouch: false, normalizeScroll: false
-      });
-
-      // In-page links and the page's own scrollIntoView calls go through the smoother.
-      const go = el => smoother.scrollTo(el, true, `top ${navH()}px`);
-      const onLink = e => {
-        const a = e.target.closest('a[href^="#"]');
-        if (!a) return;
-        const id = a.getAttribute('href').slice(1);
-        const el = id === 'home' ? document.body : document.getElementById(id);
-        if (!el || el.closest('dialog')) return;
-        e.preventDefault();
-        id === 'home' ? smoother.scrollTo(0, true) : go(el);
-        document.getElementById('nav')?.classList.remove('open');
-      };
-      document.addEventListener('click', onLink);
-      const nativeInto = Element.prototype.scrollIntoView;
-      Element.prototype.scrollIntoView = function (opt) {
-        if (this.closest('#smooth-content') && !(opt && opt.block === 'nearest')) return go(this);
-        return nativeInto.call(this, opt);
-      };
+      // Native scrolling stays on the browser's compositor thread, so it never waits on scripts.
+      // Parallax below is driven by ScrollTrigger and only moves transforms and opacity.
+      gsap.to('.heroFx', { yPercent: 14, ease: 'none',
+        scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
 
       // Hero drifts apart as you scroll away from it.
       gsap.to('.intro', { yPercent: -14, opacity: .35, ease: 'none',
@@ -49,13 +26,15 @@
         const strip = ticker.parentElement;
         strip.addEventListener('mouseenter', () => roll.pause());
         strip.addEventListener('mouseleave', () => roll.resume());
+        const speed = { t: 1 };
+        const toSpeed = gsap.quickTo(speed, 't', { duration: .35, ease: 'power2.out', onUpdate: () => roll.timeScale(speed.t) });
         let settle;
         ScrollTrigger.create({
           onUpdate(self) {
-            const boost = gsap.utils.clamp(1, 9, 1 + Math.abs(self.getVelocity()) / 260);
-            gsap.to(roll, { timeScale: boost * (self.direction < 0 ? -1 : 1), duration: .25, overwrite: true });
+            const boost = Math.min(9, 1 + Math.abs(self.getVelocity()) / 260);
+            toSpeed(boost * (self.direction < 0 ? -1 : 1));
             clearTimeout(settle);
-            settle = setTimeout(() => gsap.to(roll, { timeScale: 1, duration: 1.2, overwrite: true }), 140);
+            settle = setTimeout(() => toSpeed(1), 160);
           }
         });
       }
@@ -84,21 +63,17 @@
         scrollTrigger: { trigger: '.process', start: 'top 80%', once: true } });
 
       // Footer drawing draws itself as you reach the bottom of the page.
-      const draw = gsap.timeline({ paused: true });
-      draw.from('.blueprint .ln, .blueprint .lead, .blueprint .dimline, .blueprint .ext', { drawSVG: 0, ease: 'power1.inOut', stagger: .025, duration: .7 })
-          .from('.blueprint .dash', { opacity: 0, duration: .4 }, '<.4')
-          .from('.blueprint text, .blueprint .ah', { opacity: 0, stagger: .015, duration: .3 }, '-=.9');
-      ScrollTrigger.create({ trigger: 'footer', start: 'top 88%', onEnter: () => draw.play(), onEnterBack: () => draw.play(), onLeave: () => draw.play() });
+      // Footer drawing: CSS draws the lines, so nothing is measured while it plays.
+      const sheet = document.querySelector('.blueprint');
+      if (sheet) {
+        sheet.classList.add('pending');
+        ScrollTrigger.create({ trigger: 'footer', start: 'top 92%', once: true, onEnter: () => sheet.classList.add('drawn') });
+      }
 
       const fresh = () => ScrollTrigger.refresh();
       document.fonts?.ready.then(fresh);
       addEventListener('load', fresh);
 
-      return () => {
-        document.removeEventListener('click', onLink);
-        Element.prototype.scrollIntoView = nativeInto;
-        document.documentElement.classList.remove('smooth');
-      };
     });
   }
 }
