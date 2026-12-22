@@ -3,7 +3,7 @@
 body{background:
  linear-gradient(#16191b0d 1px,transparent 1px) -1px -1px/24px 24px,
  linear-gradient(90deg,#16191b0d 1px,transparent 1px) -1px -1px/24px 24px,var(--steel)}
-header{background:#f4f5f5f0;backdrop-filter:blur(8px);border-bottom:1px solid #c5cbce}
+header{background:#f4f5f5;border-bottom:1px solid #c5cbce}
 header:after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--hot);transform:scaleX(var(--p,0));transform-origin:left}
 
 /* Hero: drawing sheet on brushed steel with a lit work area */
@@ -26,14 +26,11 @@ header:after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:10
  linear-gradient(var(--redGrid) 1px,transparent 1px) -1px -1px/24px 24px,
  linear-gradient(90deg,var(--redGrid) 1px,transparent 1px) -1px -1px/24px 24px;
  -webkit-mask:radial-gradient(190px circle at var(--mx) var(--my),#000,transparent);mask:radial-gradient(190px circle at var(--mx) var(--my),#000,transparent)}
-.heroFx .scanline{position:absolute;left:0;right:0;top:0;height:120px;background:linear-gradient(#ffffff00,#ffffff59 50%,#ffffff00);animation:sweep 9s linear infinite;mix-blend-mode:soft-light}
-@keyframes sweep{from{transform:translateY(-140px)}to{transform:translateY(110vh)}}
 .gear{position:absolute;height:auto;aspect-ratio:1;fill:none;stroke:#16191b;stroke-width:1.6;opacity:.16}
-.pair{width:650px;aspect-ratio:auto;left:-162px;bottom:-182px}
-.pair circle{fill:none}
-.spinA,.spinB{transform-box:fill-box;transform-origin:center}
+.pair{position:absolute;width:650px;left:-162px;bottom:-182px;opacity:.16}
+.pair svg{position:absolute;height:auto;aspect-ratio:1;overflow:visible;fill:none;stroke:#16191b;stroke-width:1.6;will-change:transform}
 .spinA{animation:turn 48s linear infinite}.spinB{animation:turn 24s linear infinite reverse}
-.g3{width:330px;right:-120px;top:-130px;animation:turn 36s linear infinite reverse;opacity:.1}
+.g3{width:330px;right:-120px;top:-130px;animation:turn 36s linear infinite reverse;opacity:.1;will-change:transform}
 @keyframes turn{to{transform:rotate(360deg)}}
 
 /* Split-flap board */
@@ -47,8 +44,9 @@ header:after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:10
  radial-gradient(circle at 1.6cqi calc(100% - 1.6cqi),#6a7276 .55cqi,#2a2f32 .7cqi,transparent .8cqi),
  radial-gradient(circle at calc(100% - 1.6cqi) calc(100% - 1.6cqi),#6a7276 .55cqi,#2a2f32 .7cqi,transparent .8cqi),
  linear-gradient(#262a2d,#121517);box-shadow:inset 0 1px 0 #ffffff24,inset 0 -2px 0 #00000066,0 2px 3px #0f141840,0 24px 40px -18px #0f141885}
-.board .face:after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(105deg,transparent 35%,#ffffff12 48%,transparent 60%) -100% 0/250% 100% no-repeat;animation:glint 7s ease-in-out infinite 1.5s}
-@keyframes glint{0%,70%{background-position:-100% 0}100%{background-position:200% 0}}
+.board .face{overflow:hidden}
+.board .face:after{content:"";position:absolute;top:0;bottom:0;left:0;width:60%;pointer-events:none;background:linear-gradient(105deg,transparent 20%,#ffffff12 50%,transparent 80%);transform:translateX(-120%);animation:glint 7s ease-in-out infinite 1.5s;will-change:transform}
+@keyframes glint{0%,70%{transform:translateX(-120%)}100%{transform:translateX(260%)}}
 .row{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:.75cqi}
 .t{position:relative;aspect-ratio:.72;font:700 8.4cqi/1 DM,Arial,sans-serif;letter-spacing:0;color:#f3f1ea;perspective:42cqi;text-transform:uppercase}
 .t>span{position:absolute;left:0;right:0;height:50%;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
@@ -74,7 +72,7 @@ header:after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:10
 
 /* Ticker */
 .specstrip{background:var(--graphite);color:#c9d0d3;font:700 .76rem/1.2 DM,Arial,sans-serif;letter-spacing:.09em;text-transform:uppercase;overflow:hidden;border-block:1px solid #000}
-.ticker{display:flex;width:max-content}
+.ticker{display:flex;width:max-content;will-change:transform}
 .track{display:flex;flex-shrink:0;padding:18px 0}
 .track span{display:flex;align-items:center;gap:14px;padding-right:44px;white-space:nowrap}
 .track span:before{content:"";width:6px;height:6px;background:var(--hot);transform:rotate(45deg)}
@@ -166,6 +164,5 @@ html.smooth #smooth-content{padding-top:var(--nav)}
  .foot{left:16px;right:16px;font-size:.72rem;gap:10px}.foot img{width:74px}.foot span{order:0;width:auto}
 }
 @media(prefers-reduced-motion:reduce){
- .heroFx .scanline{display:none}
  .ticker.rolling{animation:none}.ticker>.track+.track{display:none}.track{flex-wrap:wrap;width:100vw;padding-inline:5%;row-gap:10px}
 }

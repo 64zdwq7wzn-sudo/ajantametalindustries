@@ -37,26 +37,35 @@
     const A = { r: 200, n: 24 }, B = { r: 100, n: 12 }, depth = 18;
     const dist = (A.r - depth / 2) + (B.r - depth / 2) + 2;
     const phi = -20, rad = phi * Math.PI / 180;
-    const bx = +(dist * Math.cos(rad)).toFixed(2), by = +(dist * Math.sin(rad)).toFixed(2);
+    const bx = dist * Math.cos(rad), by = dist * Math.sin(rad);
+    const x0 = -A.r - 6, y0 = -A.r - 6, W = bx + B.r + A.r + 12, H = 2 * A.r + 12;
     const offA = phi - .34 * (360 / A.n);          // a tooth of A points at B
     const offB = phi + 180 - .84 * (360 / B.n);    // a gap of B points at A
-    const part = (g, x, y, off, cls) =>
-      `<g transform="translate(${x} ${y})"><g class="${cls}"><circle r="${g.r + 4}" stroke="none"/>` +
-      `<path transform="rotate(${off.toFixed(2)})" d="${gearPath(g.r, g.n, depth)}"/></g></g>`;
-    const svg = document.createElementNS(NS, 'svg');
-    svg.setAttribute('viewBox', `${-A.r - 6} ${-A.r - 6} ${bx + B.r + A.r + 12} ${2 * A.r + 12}`);
-    svg.setAttribute('class', 'gear pair');
-    svg.setAttribute('aria-hidden', 'true');
-    svg.innerHTML = part(A, 0, 0, offA, 'spinA') + part(B, bx, by, offB, 'spinB');
-    return svg;
+    const box = document.createElement('div');
+    box.className = 'pair';
+    box.setAttribute('aria-hidden', 'true');
+    box.style.aspectRatio = `${W.toFixed(2)} / ${H}`;
+    // Each gear is its own element, so the browser can turn it without repainting.
+    [[A, 0, 0, offA, 'spinA'], [B, bx, by, offB, 'spinB']].forEach(([g, cx, cy, off, cls]) => {
+      const s = g.r + 4, svg = document.createElementNS(NS, 'svg');
+      svg.setAttribute('viewBox', `${-s} ${-s} ${2 * s} ${2 * s}`);
+      svg.setAttribute('class', cls);
+      svg.style.left = ((cx - s - x0) / W * 100).toFixed(3) + '%';
+      svg.style.top = ((cy - s - y0) / H * 100).toFixed(3) + '%';
+      svg.style.width = (2 * s / W * 100).toFixed(3) + '%';
+      svg.innerHTML = `<path transform="rotate(${off.toFixed(2)})" d="${gearPath(g.r, g.n, depth)}"/>`;
+      box.append(svg);
+    });
+    return box;
   }
+
 
   const hero = document.querySelector('.hero');
   if (hero) {
     const fx = document.createElement('div');
     fx.className = 'heroFx';
     fx.setAttribute('aria-hidden', 'true');
-    fx.innerHTML = '<div class="lit"></div><div class="scanline"></div>';
+    fx.innerHTML = '<div class="lit"></div>';
     fx.append(gearPair(), gear('g3', 150, 18, 18));
     hero.prepend(fx);
 

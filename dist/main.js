@@ -51,7 +51,7 @@ function setDetails(){
  const data=item.spec||[['Motor rating',size+' HP / '+kw[size]+' kW'],['Supply',item.tab],['Panel features',item.features]];
  spec.innerHTML='<h3>'+item.title+'</h3><p>'+descriptionOf(item,rating)+'</p><dl>'+data.map(([a,b])=>'<div><dt>'+a+'</dt><dd>'+b+'</dd></div>').join('')+'</dl>';
  Array.from(options.children).forEach((b,i)=>b.setAttribute('aria-pressed',i===(group===1?index:rating)));
- if(!reduce.matches)spec.animate([{opacity:.45,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:220,easing:'ease-out'});
+ if(!reduce.matches)spec.animate([{opacity:.45,transform:window.ajDir?'translateX('+window.ajDir*22+'px)':'translateY(5px)'},{opacity:1,transform:'none'}],{duration:220,easing:'ease-out'});
 }
 function choose(g,i=0){
  group=g;index=i;
@@ -86,7 +86,7 @@ function choose(g,i=0){
   const it=items[group][index];
   openProduct(url,titleOf(it,rating),caption,{desc:descriptionOf(it,rating)});
  };
- if(!reduce.matches)photo.firstElementChild.animate([{opacity:.25,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:300,easing:'ease-out'});
+ if(!reduce.matches)photo.firstElementChild.animate([{opacity:.25,transform:window.ajDir?'translateX('+window.ajDir*30+'px)':'translateY(6px)'},{opacity:1,transform:'none'}],{duration:300,easing:'ease-out'});
  setDetails();
 }
 choose(0);

@@ -13,7 +13,7 @@
       document.querySelector('.factory .story')?.setAttribute('data-speed', '1.06');
       const smoother = ScrollSmoother.create({
         wrapper: '#smooth-wrapper', content: '#smooth-content',
-        smooth: 1.15, effects: true, smoothTouch: false, normalizeScroll: false
+        smooth: .8, effects: true, smoothTouch: false, normalizeScroll: false
       });
 
       // In-page links and the page's own scrollIntoView calls go through the smoother.
@@ -84,10 +84,11 @@
         scrollTrigger: { trigger: '.process', start: 'top 80%', once: true } });
 
       // Footer drawing draws itself as you reach the bottom of the page.
-      const draw = gsap.timeline({ scrollTrigger: { trigger: '.blueprint', start: 'top 92%', end: 'bottom bottom', scrub: .8 } });
-      draw.from('.blueprint .ln, .blueprint .lead, .blueprint .dimline, .blueprint .ext', { drawSVG: 0, ease: 'none', stagger: .012, duration: .5 })
-          .from('.blueprint .dash', { opacity: 0, duration: .3 }, '<.2')
-          .from('.blueprint text, .blueprint .ah', { opacity: 0, y: 4, stagger: .01, duration: .2 }, '-=.35');
+      const draw = gsap.timeline({ paused: true });
+      draw.from('.blueprint .ln, .blueprint .lead, .blueprint .dimline, .blueprint .ext', { drawSVG: 0, ease: 'power1.inOut', stagger: .025, duration: .7 })
+          .from('.blueprint .dash', { opacity: 0, duration: .4 }, '<.4')
+          .from('.blueprint text, .blueprint .ah', { opacity: 0, stagger: .015, duration: .3 }, '-=.9');
+      ScrollTrigger.create({ trigger: 'footer', start: 'top 88%', onEnter: () => draw.play(), onEnterBack: () => draw.play(), onLeave: () => draw.play() });
 
       const fresh = () => ScrollTrigger.refresh();
       document.fonts?.ready.then(fresh);

@@ -1,0 +1,30 @@
+/* Interaction details */
+
+/* Press: everything clickable gives a little under the finger */
+.primary,.secondary,.textLink,.tabs button,.options button,.families button,.pips button,#flapToggle{transition:scale .14s cubic-bezier(.3,.7,.4,1),translate .5s cubic-bezier(.2,.8,.2,1),background-color .22s,color .22s,border-color .22s,background-position .75s var(--ease)}
+.primary:active,.secondary:active,.textLink:active,.tabs button:active,.options button:active,.families button:active,.pips button:active,#flapToggle:active{scale:.96}
+.magnet{transition:scale .14s,translate .45s cubic-bezier(.2,.8,.2,1),background-color .22s,color .22s,border-color .22s,background-position .75s var(--ease)}
+.magnet:hover{transition:scale .14s,translate .12s linear,background-color .22s,color .22s,border-color .22s,background-position .75s var(--ease)}
+
+/* Sliding selection indicators */
+.indHost{position:relative}
+.hasInd{position:relative;z-index:1}
+.ind{position:absolute;left:0;top:0;z-index:0;pointer-events:none;transition:transform .42s cubic-bezier(.22,.9,.24,1),width .42s cubic-bezier(.22,.9,.24,1),height .42s cubic-bezier(.22,.9,.24,1),opacity .2s}
+
+/* Product families: a red rail slides under the chosen family */
+#families.hasInd .ind:after{content:"";position:absolute;left:5%;right:5%;bottom:-1px;height:3px;background:var(--red)}
+#families.hasInd button[aria-pressed=true]:after{transform:scaleX(0)}
+@media(max-width:740px){#families.hasInd .ind:after{left:25%;right:25%;height:2px}}
+
+/* Cursor light on cards */
+.people>div,#families button,figure#photo{background-image:radial-gradient(240px circle at var(--sx,-400px) var(--sy,-400px),#ffffffd9,#ffffff00 70%)}
+figure#photo{background-image:radial-gradient(260px circle at var(--sx,-400px) var(--sy,-400px),#ffffff,#ffffff00 70%),radial-gradient(ellipse at 50% 38%,#fff 0%,#eef0f1 80%)}
+
+/* Text links: arrow nudges along */
+.textLink svg{transition:translate .3s cubic-bezier(.2,.8,.2,1)}
+.textLink:hover svg{translate:4px 0}
+
+/* Numbers keep their width when they change */
+#spec dd,.est,.flapHead{font-variant-numeric:tabular-nums}
+
+@media(prefers-reduced-motion:reduce){.ind{transition:none}:active{scale:none!important}}
