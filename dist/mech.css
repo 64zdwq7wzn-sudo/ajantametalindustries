@@ -29,8 +29,10 @@ header:after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:10
 .heroFx .scanline{position:absolute;left:0;right:0;top:0;height:120px;background:linear-gradient(#ffffff00,#ffffff59 50%,#ffffff00);animation:sweep 9s linear infinite;mix-blend-mode:soft-light}
 @keyframes sweep{from{transform:translateY(-140px)}to{transform:translateY(110vh)}}
 .gear{position:absolute;height:auto;aspect-ratio:1;fill:none;stroke:#16191b;stroke-width:1.6;opacity:.16}
-.g1{width:440px;left:-150px;bottom:-170px;animation:turn 48s linear infinite}
-.g2{width:224px;left:225px;bottom:-26px;animation:turn 24s linear infinite reverse;rotate:15deg}
+.pair{width:650px;aspect-ratio:auto;left:-162px;bottom:-182px}
+.pair circle{fill:none}
+.spinA,.spinB{transform-box:fill-box;transform-origin:center}
+.spinA{animation:turn 48s linear infinite}.spinB{animation:turn 24s linear infinite reverse}
 .g3{width:330px;right:-120px;top:-130px;animation:turn 36s linear infinite reverse;opacity:.1}
 @keyframes turn{to{transform:rotate(360deg)}}
 .stage:before,.stage:after{content:"";position:absolute;width:24px;height:24px;pointer-events:none;animation:blink 4s ease-in-out infinite;background:
@@ -158,7 +160,7 @@ html.smooth #smooth-content{padding-top:var(--nav)}
 @media(max-width:740px){
  .hero:before{width:70%;height:30%}
  .stage:before,.stage:after{display:none}
- .g1{width:300px;left:-140px;bottom:-120px}.g2{width:150px;left:118px;bottom:-30px}.g3{width:220px;right:-110px;top:-90px}
+ .pair{width:440px;left:-112px;bottom:-124px}.g3{width:220px;right:-110px;top:-90px}
  .flapHead{font-size:clamp(2.4rem,10.4vw,4.2rem)}
  .flapHead.ready .board,.boardbar{width:100%}
  .specstrip{font-size:.7rem}.track{padding:15px 0}
