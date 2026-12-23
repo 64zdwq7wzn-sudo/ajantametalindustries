@@ -1,0 +1,72 @@
+/* One system for type, space, colour, grid and motion */
+:root{
+ --t1:clamp(2.6rem,4.9vw,5.25rem);   /* section headings */
+ --t2:clamp(1.5rem,2.1vw,2.1rem);    /* product names, phone numbers */
+ --t3:1.0625rem;                     /* reading text and buttons */
+ --t4:.875rem;                       /* labels and notes */
+ --hot:var(--red);                   /* one accent */
+ --lamp:#ff6a55;                     /* the same accent, lifted for dark grounds */
+ --space:clamp(76px,9.6vw,152px);
+ --gutter:32px;
+ --ease:cubic-bezier(.22,1,.36,1)}
+:focus-visible{outline-color:var(--red)}
+
+/* Type: four sizes */
+body{font-size:var(--t3)}
+main h2{font-size:var(--t1);line-height:.98;letter-spacing:-.062em}
+.split-line-mask{padding-bottom:.16em;margin-bottom:-.16em}
+.description h3,.people a[href^=tel],dialog h2,#quote h2,#lookTitle{font-size:var(--t2);line-height:1.06;letter-spacing:-.045em}
+.people a[href^=tel]{font-weight:700}
+.nav nav>*,.nav .primary,.intro .summary,.actions .primary,.actions .secondary,.primary,.secondary,.textLink,.families button,.tabs button,#options button,.description p,.story>p:not(.eyebrow),#factory .story>p:not(.eyebrow),.rangeBody .sectionHeading p,dt,dd,.process dd,.process strong,.people h3,address,.people .wa,dialog p,#quote p,#look .readout p,.readout strong,#tip strong,#tip p,#choices button{font-size:var(--t3)}
+.people h3{letter-spacing:-.025em}
+.eyebrow,.specstrip,.controls,.modelnote,figcaption,#flapToggle,.est,.zones,.zl,.foot,small,label,#quote label{font-size:var(--t4)}
+.eyebrow{letter-spacing:.07em}.specstrip{letter-spacing:.06em}
+
+/* Space */
+.section,#factory .factorygrid{padding-block:var(--space)}
+.rangeBody .sectionHeading,#contact .sectionHeading{padding-bottom:36px}
+.tabs{padding:52px 0 40px}.tabs[hidden]+.detail{margin-top:56px}
+.description p{margin-top:22px}dl{margin:34px 0 40px}dl div{padding:17px 0}
+.selection .options{margin-top:20px}
+.people{margin-top:24px}.people>div{padding:32px}.people h3{margin-bottom:22px}
+.est{margin:34px 0 30px}
+
+/* Motion: one curve; only endless loops stay even */
+*,*:before,*:after{transition-timing-function:var(--ease)!important}
+.magnet:hover{transition:scale .14s,translate .22s,background-color .22s,color .22s,border-color .22s,background-position .75s}
+.board .face:after{animation-timing-function:var(--ease)}
+
+/* Accent */
+.process dt,.mini .t{color:var(--lamp)}
+#families button[aria-pressed=true] svg{color:var(--lamp)}
+.people>div:before{background:var(--red)}
+
+/* Grid: twelve columns shared by every section */
+@media(min-width:741px){
+ .detail,#factory .factorygrid{grid-template-columns:repeat(12,minmax(0,1fr));gap:0 var(--gutter)}
+ .selection{grid-column:1/7}.story{grid-column:1/7}
+ .description,.process{grid-column:7/13}
+ .people{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gutter)}
+ .families button{flex:1 1 0}
+ .sheet{padding-inline:0}.foot{width:88.5vw;max-width:1510px;margin:0 auto}
+}
+@media(min-width:1090px){.description,.process{grid-column:8/13}}
+@media(min-width:741px) and (max-width:1090px){.families button,.nav nav>*,.nav .primary,.tabs button,#options button{font-size:var(--t4)}.foot{width:91vw}}
+@media(min-width:741px) and (max-width:910px){.people{grid-template-columns:1fr 1fr}}
+@media(max-width:740px){
+ .nav .primary,.families button,.tabs button,#options button,#choices button{font-size:var(--t4)}
+ .tabs{padding:30px 0 28px}.tabs[hidden]+.detail{margin-top:34px}
+ .people{gap:16px}.people>div{padding:24px}.people h3{margin-bottom:10px}
+}
+
+/* Details */
+.process dt{min-width:1.6em}
+.inspect span{color:#16191b}.inspect:hover span,.inspect:focus-visible span{background:#16191b;color:#fff}
+.foot span,.foot a{white-space:nowrap}
+@media(min-width:911px) and (max-width:1180px){.people{gap:20px}.people>div{padding:24px}.people .wa{letter-spacing:-.03em}}
+@media(max-width:740px){.brand{margin-right:auto}.nav .primary{margin-left:0}#variants button,.selection #options button{font-size:var(--t4)}.foot{letter-spacing:-.02em;gap:8px}.foot img{width:64px}}
+main{overflow-x:clip}
+dialog .close:focus-visible{outline:2px solid currentColor;outline-offset:-7px;border-radius:50%}
+@media(max-width:740px){.stage{padding-bottom:40px}}
+@media(min-width:1050px) and (max-height:850px){.stage{padding-block:22px 44px}}
+@media(min-width:741px) and (max-width:1330px){.families button{flex:auto;white-space:nowrap}}

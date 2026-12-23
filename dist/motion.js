@@ -6,28 +6,41 @@
     const mm = gsap.matchMedia();
     const navH = () => document.querySelector('header')?.offsetHeight || 84;
 
-    mm.add('(prefers-reduced-motion: no-preference)', () => {
+    mm.add({ ok: '(prefers-reduced-motion: no-preference)', wide: '(min-width: 741px)' }, ctx => {
+      if (!ctx.conditions.ok) return;
       // Native scrolling stays on the browser's compositor thread, so it never waits on scripts.
       // Parallax below is driven by ScrollTrigger and only moves transforms and opacity.
       gsap.to('.heroFx', { yPercent: 14, ease: 'none',
         scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
 
-      // Hero drifts apart as you scroll away from it.
-      gsap.to('.intro', { yPercent: -14, opacity: .35, ease: 'none',
-        scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: .6 } });
-      gsap.to('.viewer', { y: 70, ease: 'none',
-        scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: .6 } });
+      // Hero drift: the text lifts away while the panel hangs back. How far the panel and its
+      // slider travel is worked out from the free space on this screen, so nothing meets.
+      const wide = ctx.conditions.wide;
+      const $ = s => document.querySelector(s);
+      const slack = () => {
+        const v = $('.viewer'), scene = $('.scene'), panel = $('.panel'), bar = $('.controls'), note = $('.modelnote');
+        const floor = $('.stage').offsetHeight - 16 - 22;
+        const low = Math.max(0, Math.min(34, floor - v.offsetTop - note.offsetTop - note.offsetHeight));
+        const panelEnd = scene.offsetTop + scene.offsetHeight * .49 + panel.offsetHeight / 2;
+        return { low, panel: Math.max(0, Math.min(80, bar.offsetTop - panelEnd - 14 + low)) };
+      };
+      const hero = () => ({ trigger: '.hero', start: 'top top', end: 'bottom top', scrub: .6, invalidateOnRefresh: true });
+      gsap.to('.intro', { y: wide ? -84 : -46, opacity: wide ? .35 : .6, ease: 'none', scrollTrigger: hero() });
+      gsap.to('.scene', { y: () => slack().panel, ease: 'none', scrollTrigger: hero() });
+      gsap.to('.controls, .modelnote', { y: () => slack().low, ease: 'none', scrollTrigger: hero() });
 
-      // Drift: blocks move at slightly different speeds from the page and settle a moment
-      // after the scroll, which gives the floating feel. Transforms only, eased by scrub.
-      const drift = (el, from, to, lag = .7) => el && gsap.fromTo(el, { y: from }, { y: to, ease: 'none',
-        scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: lag } });
-      document.querySelectorAll('main .sectionHeading').forEach(h => drift(h, 46, -46));
-      drift(document.querySelector('#photo'), 34, -34);
-      drift(document.querySelector('.description'), 64, -64, .9);
-      drift(document.querySelector('.factory .story'), 70, -70);
-      drift(document.querySelector('.process'), 30, -30, .9);
-      drift(document.querySelector('.people'), 56, -56, .9);
+      // Lower sections drift too; on phones the blocks are stacked, so the distances are smaller.
+      const drift = (s, w, n, lag = .7) => document.querySelectorAll(s).forEach(el => {
+        const d = wide ? w : n;
+        gsap.fromTo(el, { y: d }, { y: -d, ease: 'none',
+          scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: lag } });
+      });
+      drift('main .sectionHeading', 30, 14);
+      drift('.selection', 26, 10);
+      drift('.description', 56, 14, .9);
+      drift('.factory .story', 60, 16);
+      drift('.process', 30, 14, .9);
+      drift('.people', 44, 14, .9);
 
       // Ticker runs on GSAP so scrolling speeds it up, then it settles back.
       const ticker = document.querySelector('.ticker');
@@ -55,22 +68,22 @@
         SplitText.create(h, {
           type: 'lines', mask: 'lines', linesClass: 'split-line', autoSplit: true,
           onSplit: self => gsap.from(self.lines, {
-            yPercent: 105, duration: .9, ease: 'power3.out', stagger: .09,
+            yPercent: 105, duration: .9, ease: 'power4.out', stagger: .09,
             scrollTrigger: { trigger: h, start: 'top 88%', once: true }
           })
         });
       });
 
       // Family strip and product range slide in.
-      gsap.from('.familywrap', { y: 40, opacity: 0, duration: .8, ease: 'power2.out',
+      gsap.from('.familywrap', { y: 40, opacity: 0, duration: .8, ease: 'power4.out',
         scrollTrigger: { trigger: '.familywrap', start: 'top 92%', once: true } });
-      gsap.from('#photo', { x: -50, opacity: 0, duration: 1, ease: 'power3.out',
+      gsap.from('#photo', { x: -50, opacity: 0, duration: 1, ease: 'power4.out',
         scrollTrigger: { trigger: '.detail', start: 'top 82%', once: true } });
-      gsap.from('.description', { x: 50, opacity: 0, duration: 1, ease: 'power3.out', delay: .1,
+      gsap.from('.description', { x: 50, opacity: 0, duration: 1, ease: 'power4.out', delay: .1,
         scrollTrigger: { trigger: '.detail', start: 'top 82%', once: true } });
 
       // Factory steps come in from the right, one after another.
-      gsap.from('.process div', { x: 70, opacity: 0, duration: .8, ease: 'power3.out', stagger: .14,
+      gsap.from('.process div', { x: 70, opacity: 0, duration: .8, ease: 'power4.out', stagger: .14,
         scrollTrigger: { trigger: '.process', start: 'top 80%', once: true } });
 
       // Footer drawing draws itself as you reach the bottom of the page.

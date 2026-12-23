@@ -5,7 +5,7 @@ body{background:
  linear-gradient(90deg,#16191b0d 1px,transparent 1px) -1px -1px/24px 24px,var(--steel)}
 header{background:#f4f5f5;border-bottom:1px solid #c5cbce}
 header .gauge{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--hot);transform:scaleX(0);transform-origin:left;will-change:transform;pointer-events:none}
-.intro{will-change:transform,opacity}.viewer,.heroFx,main .sectionHeading,#photo,.description,.factory .story,.process,.people{will-change:transform}
+.intro{will-change:transform,opacity}.scene,.controls,.modelnote,.heroFx,main .sectionHeading,.selection,.description,.factory .story,.process,.people{will-change:transform}
 
 /* Hero: drawing sheet on brushed steel with a lit work area */
 .hero{position:relative;isolation:isolate;--mx:-999px;--my:-999px;background:
