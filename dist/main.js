@@ -77,7 +77,7 @@ function choose(g,i=0){
  options.setAttribute('aria-label',g===1?'Contactor type':'Motor rating');
  custom.hidden=pic!=='three-phase';
  $('#detailInside').hidden=pic!=='front';
- const caption=g===1?'Power contactor · 25 A shown':g===0?item.tab+' pump panel':item.title;
+ const caption=g===1?'Power contactor':g===0?item.tab+' pump panel':item.title;
  const url='photos/'+(pic==='front'?'front':'product-'+pic)+'.webp';
  const alt=pic==='box'?'Empty mini control panel box with its door open':caption;
  photo.dataset.pic=pic;
